@@ -5,6 +5,7 @@ import Link from "next/link";
 import { User, LogOut, Package, ArrowLeft, Loader2 } from "lucide-react";
 import { formatFCFA, type OrderItemDTO } from "@/lib/format";
 import { secureFetch } from "@/lib/csrf-client";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 
 interface UserInfo {
   id: number;
@@ -43,6 +44,8 @@ export default function ComptePage() {
   const [isWholesaler, setIsWholesaler] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   async function loadMe() {
     setLoading(true);
@@ -69,8 +72,8 @@ export default function ComptePage() {
         mode === "login" ? "/api/auth/login" : "/api/auth/register";
       const payload =
         mode === "login"
-          ? { email, password }
-          : { fullName, email, phone, password, city, address, isWholesaler };
+          ? { email, password, turnstileToken }
+          : { fullName, email, phone, password, city, address, isWholesaler, turnstileToken };
       const res = await secureFetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -79,6 +82,7 @@ export default function ComptePage() {
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Erreur d'authentification.");
+        setTurnstileReset((n) => n + 1);
         return;
       }
       await loadMe();
@@ -225,6 +229,10 @@ export default function ComptePage() {
               {error && (
                 <p className="text-xs font-bold text-red-600">{error}</p>
               )}
+              <TurnstileWidget
+                onToken={setTurnstileToken}
+                resetSignal={turnstileReset}
+              />
               <button
                 type="submit"
                 disabled={submitting}

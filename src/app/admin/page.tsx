@@ -23,6 +23,7 @@ import {
   type StoreSettingsDTO,
 } from "@/lib/format";
 import { secureFetch } from "@/lib/csrf-client";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 
 export default function AdminPage() {
   const [loading, setLoading] = useState(true);
@@ -30,6 +31,8 @@ export default function AdminPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   const [tab, setTab] = useState<"products" | "orders" | "settings">("products");
   const [categories, setCategories] = useState<CategoryDTO[]>([]);
@@ -96,11 +99,12 @@ export default function AdminPage() {
     const res = await secureFetch("/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password, adminOnly: true }),
+      body: JSON.stringify({ email, password, adminOnly: true, turnstileToken }),
     });
     const d = await res.json();
     if (!res.ok) {
       setAuthError(d.error || "Accès refusé.");
+      setTurnstileReset((n) => n + 1);
       return;
     }
     await loadOverview();
@@ -236,6 +240,10 @@ export default function AdminPage() {
             {authError && (
               <p className="text-xs font-bold text-red-600">{authError}</p>
             )}
+            <TurnstileWidget
+              onToken={setTurnstileToken}
+              resetSignal={turnstileReset}
+            />
             <button
               type="submit"
               className="w-full py-3 rounded-full bg-[#264653] hover:bg-[#E76F51] text-white font-bold text-sm cursor-pointer transition-colors"

@@ -3,6 +3,7 @@ import { getDb, checkRateLimit, recordAuditLog } from "@/lib/db";
 import { ensureSeeded } from "@/lib/seed";
 import { createSession } from "@/lib/auth";
 import { verifyCsrfRequest } from "@/lib/csrf";
+import { getClientIp, verifyTurnstileToken } from "@/lib/turnstile";
 import { loginSchema } from "@/lib/validation";
 import { verifyPassword } from "@/lib/security";
 
@@ -15,7 +16,7 @@ export async function POST(req: Request) {
     );
   }
 
-  const ip = req.headers.get("x-forwarded-for") || "local";
+  const ip = getClientIp(req);
   const ipLimit = checkRateLimit(`login-ip:${ip}`, 12, 60_000);
   if (!ipLimit.allowed) {
     return NextResponse.json(
@@ -25,6 +26,14 @@ export async function POST(req: Request) {
   }
 
   const body = await req.json().catch(() => null);
+  const turnstile = await verifyTurnstileToken(body?.turnstileToken, ip);
+  if (!turnstile.ok) {
+    return NextResponse.json(
+      { error: turnstile.error || "Vérification Cloudflare requise." },
+      { status: 403 }
+    );
+  }
+
   const parsed = loginSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
