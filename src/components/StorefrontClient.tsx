@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
+import { secureFetch } from "@/lib/csrf-client";
 import {
   formatFCFA,
   type CategoryDTO,
@@ -147,7 +148,7 @@ export function StorefrontClient({
     setSubmitting(true);
     setOrderError("");
     try {
-      const res = await fetch("/api/orders", {
+      const res = await secureFetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -1,11 +1,18 @@
 import { NextResponse } from "next/server";
 import { getDb, recordAuditLog } from "@/lib/db";
 import { ensureSeeded } from "@/lib/seed";
+import { verifyCsrfRequest } from "@/lib/csrf";
 import { sebpayInitiateSchema } from "@/lib/validation";
 import { initiateSebPayCollection } from "@/lib/sebpay";
 
 export async function POST(req: Request) {
   ensureSeeded();
+  if (!(await verifyCsrfRequest(req))) {
+    return NextResponse.json(
+      { error: "Jeton de sécurité CSRF invalide. Rechargez la page." },
+      { status: 403 }
+    );
+  }
   const body = await req.json().catch(() => null);
   const parsed = sebpayInitiateSchema.safeParse(body);
   if (!parsed.success) {

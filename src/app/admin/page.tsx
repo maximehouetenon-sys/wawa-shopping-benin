@@ -34,10 +34,25 @@ export default function AdminPage() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileReset, setTurnstileReset] = useState(0);
 
-  const [tab, setTab] = useState<"products" | "orders" | "settings">("products");
+  const [tab, setTab] = useState<"products" | "orders" | "settings" | "security">("products");
   const [categories, setCategories] = useState<CategoryDTO[]>([]);
   const [products, setProducts] = useState<ProductDTO[]>([]);
   const [orders, setOrders] = useState<OrderDTO[]>([]);
+  const [auditLogs, setAuditLogs] = useState<
+    Array<{
+      id: number;
+      action: string;
+      targetType: string;
+      targetId: string;
+      createdAt: string;
+    }>
+  >([]);
+  const [adminTotpEnabled, setAdminTotpEnabled] = useState(false);
+  const [totpCode, setTotpCode] = useState("");
+  const [needs2fa, setNeeds2fa] = useState(false);
+  const [totpSetup, setTotpSetup] = useState<{ secret: string; otpauthUri: string } | null>(null);
+  const [enable2faCode, setEnable2faCode] = useState("");
+  const [disable2faPass, setDisable2faPass] = useState("");
   const [settings, setSettings] = useState<StoreSettingsDTO | null>(null);
   const [stats, setStats] = useState({
     totalProducts: 0,
@@ -74,6 +89,8 @@ export default function AdminPage() {
       setCategories(d.categories || []);
       setProducts(d.products || []);
       setOrders(d.orders || []);
+      setAuditLogs(d.auditLogs || []);
+      setAdminTotpEnabled(Boolean(d.admin?.totpEnabled));
       setSettings(d.settings || null);
       setStats(d.stats || stats);
       if (d.categories?.length && !newProd.categoryId) {
@@ -99,15 +116,74 @@ export default function AdminPage() {
     const res = await secureFetch("/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password, adminOnly: true, turnstileToken }),
+      body: JSON.stringify({
+        email,
+        password,
+        adminOnly: true,
+        turnstileToken,
+        totpCode: needs2fa ? totpCode : undefined,
+      }),
     });
     const d = await res.json();
+    if (d.requires2fa && !d.error) {
+      setNeeds2fa(true);
+      setTurnstileReset((n) => n + 1);
+      return;
+    }
     if (!res.ok) {
+      if (d.requires2fa) setNeeds2fa(true);
       setAuthError(d.error || "Accès refusé.");
       setTurnstileReset((n) => n + 1);
       return;
     }
+    setNeeds2fa(false);
+    setTotpCode("");
     await loadOverview();
+  }
+
+  async function handleSetup2fa() {
+    const res = await secureFetch("/api/auth/2fa", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "setup" }),
+    });
+    const d = await res.json();
+    if (res.ok) setTotpSetup(d);
+  }
+
+  async function handleEnable2fa(e: React.FormEvent) {
+    e.preventDefault();
+    const res = await secureFetch("/api/auth/2fa", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "enable", code: enable2faCode }),
+    });
+    const d = await res.json();
+    if (res.ok) {
+      setAdminTotpEnabled(true);
+      setTotpSetup(null);
+      setEnable2faCode("");
+      showToast("Double authentification 2FA activée.");
+    } else {
+      showToast(d.error || "Code invalide.");
+    }
+  }
+
+  async function handleDisable2fa(e: React.FormEvent) {
+    e.preventDefault();
+    const res = await secureFetch("/api/auth/2fa", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "disable", password: disable2faPass }),
+    });
+    const d = await res.json();
+    if (res.ok) {
+      setAdminTotpEnabled(false);
+      setDisable2faPass("");
+      showToast("2FA désactivée.");
+    } else {
+      showToast(d.error || "Mot de passe incorrect.");
+    }
   }
 
   async function handleLogout() {
@@ -237,6 +313,16 @@ export default function AdminPage() {
               placeholder="Mot de passe"
               className="w-full px-4 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
             />
+            {needs2fa && (
+              <input
+                required
+                value={totpCode}
+                onChange={(e) => setTotpCode(e.target.value)}
+                placeholder="Code 2FA à 6 chiffres (Authenticator)"
+                maxLength={6}
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#E76F51] text-sm font-mono tracking-widest"
+              />
+            )}
             {authError && (
               <p className="text-xs font-bold text-red-600">{authError}</p>
             )}
@@ -339,6 +425,7 @@ export default function AdminPage() {
             { id: "products", label: "Produits & Stock", icon: Package },
             { id: "orders", label: "Commandes SebPay", icon: ShoppingCart },
             { id: "settings", label: "Logo, Boutiques & Tarifs", icon: Settings },
+            { id: "security", label: "Sécurité 2FA & Audit", icon: ShieldCheck },
           ].map((t) => {
             const Icon = t.icon;
             return (
@@ -346,7 +433,9 @@ export default function AdminPage() {
                 key={t.id}
                 type="button"
                 onClick={() =>
-                  setTab(t.id as "products" | "orders" | "settings")
+                  setTab(
+                    t.id as "products" | "orders" | "settings" | "security"
+                  )
                 }
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold cursor-pointer ${
                   tab === t.id
@@ -697,6 +786,100 @@ export default function AdminPage() {
               Enregistrer les paramètres
             </button>
           </form>
+        )}
+
+        {tab === "security" && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-5 rounded-3xl bg-white border border-[#264653]/12 p-6 space-y-4 h-fit">
+              <h2 className="font-display text-lg font-bold flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-[#E76F51]" />
+                Double Authentification (2FA TOTP)
+              </h2>
+              <p className="text-xs text-[#526A73] leading-relaxed">
+                Protégez l&apos;accès administrateur avec un code temporaire à 6
+                chiffres (Google Authenticator, Authy ou Microsoft Authenticator).
+              </p>
+
+              {adminTotpEnabled ? (
+                <form onSubmit={handleDisable2fa} className="space-y-3">
+                  <div className="rounded-xl bg-[#2A9D8F]/15 px-3 py-2 text-xs font-bold text-[#264653]">
+                    2FA active sur votre compte administrateur
+                  </div>
+                  <input
+                    required
+                    type="password"
+                    value={disable2faPass}
+                    onChange={(e) => setDisable2faPass(e.target.value)}
+                    placeholder="Mot de passe actuel pour désactiver"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                  />
+                  <button
+                    type="submit"
+                    className="px-4 py-2.5 rounded-full bg-red-600 text-white text-xs font-bold cursor-pointer"
+                  >
+                    Désactiver la 2FA
+                  </button>
+                </form>
+              ) : totpSetup ? (
+                <form onSubmit={handleEnable2fa} className="space-y-3">
+                  <div className="rounded-xl bg-[#F4EDE4] p-3 text-xs space-y-1">
+                    <p className="font-bold">Clé secrète à saisir dans Authenticator :</p>
+                    <p className="font-mono font-bold text-[#E76F51] break-all">
+                      {totpSetup.secret}
+                    </p>
+                  </div>
+                  <input
+                    required
+                    value={enable2faCode}
+                    onChange={(e) => setEnable2faCode(e.target.value)}
+                    placeholder="Code à 6 chiffres généré"
+                    maxLength={6}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm font-mono tracking-widest"
+                  />
+                  <button
+                    type="submit"
+                    className="w-full py-2.5 rounded-full bg-[#E76F51] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Confirmer et activer la 2FA
+                  </button>
+                </form>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleSetup2fa}
+                  className="w-full py-3 rounded-full bg-[#264653] hover:bg-[#E76F51] text-white text-xs font-bold cursor-pointer transition-colors"
+                >
+                  Configurer la double authentification 2FA
+                </button>
+              )}
+            </div>
+
+            <div className="lg:col-span-7 rounded-3xl bg-white border border-[#264653]/12 p-6 space-y-3">
+              <h2 className="font-display text-lg font-bold">
+                Journal d&apos;audit sécurité ({auditLogs.length})
+              </h2>
+              <div className="space-y-2 max-h-96 overflow-y-auto">
+                {auditLogs.map((log) => (
+                  <div
+                    key={log.id}
+                    className="rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/10 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
+                  >
+                    <div>
+                      <span className="font-bold text-[#264653]">
+                        {log.action}
+                      </span>{" "}
+                      <span className="text-[#526A73]">
+                        {log.targetType} {log.targetId}
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-[#526A73] shrink-0">
+                      {log.createdAt}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         )}
       </main>
     </div>

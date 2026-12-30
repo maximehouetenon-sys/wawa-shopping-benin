@@ -4,8 +4,9 @@ import { ensureSeeded } from "@/lib/seed";
 import { createSession } from "@/lib/auth";
 import { verifyCsrfRequest } from "@/lib/csrf";
 import { getClientIp, verifyTurnstileToken } from "@/lib/turnstile";
+import { decryptSensitive, verifyPassword } from "@/lib/security";
+import { verifyTotp } from "@/lib/totp";
 import { loginSchema } from "@/lib/validation";
-import { verifyPassword } from "@/lib/security";
 
 export async function POST(req: Request) {
   ensureSeeded();
@@ -45,12 +46,15 @@ export async function POST(req: Request) {
   const email = parsed.data.email.toLowerCase();
   const db = getDb();
 
-  // Vérification de blocage compte (5 échecs -> 15 min)
   const lockKey = `lock:${email}`;
   const existingLock = db
     .prepare("SELECT count, reset_at FROM rate_limits WHERE key = ?")
     .get(lockKey) as { count: number; reset_at: number } | undefined;
-  if (existingLock && existingLock.reset_at > Date.now() && existingLock.count >= 5) {
+  if (
+    existingLock &&
+    existingLock.reset_at > Date.now() &&
+    existingLock.count >= 5
+  ) {
     const mins = Math.ceil((existingLock.reset_at - Date.now()) / 60_000);
     return NextResponse.json(
       { error: `Compte temporairement verrouillé. Réessayez dans ${mins} min.` },
@@ -60,7 +64,8 @@ export async function POST(req: Request) {
 
   const user = db
     .prepare(
-      "SELECT id, full_name, email, password_hash, role FROM users WHERE email = ?"
+      `SELECT id, full_name, email, password_hash, role, totp_secret, totp_enabled
+       FROM users WHERE email = ?`
     )
     .get(email) as
     | {
@@ -69,6 +74,8 @@ export async function POST(req: Request) {
         email: string;
         password_hash: string;
         role: "CLIENT" | "ADMIN";
+        totp_secret: string;
+        totp_enabled: number;
       }
     | undefined;
 
@@ -94,10 +101,30 @@ export async function POST(req: Request) {
       targetId: user.id,
       ipHint: ip,
     });
-    return NextResponse.json(
-      { error: "Accès refusé." },
-      { status: 403 }
-    );
+    return NextResponse.json({ error: "Accès refusé." }, { status: 403 });
+  }
+
+  // Vérification 2FA TOTP si activée sur le compte
+  if (user.totp_enabled && user.totp_secret) {
+    const totpCode = String(body?.totpCode || "").trim();
+    if (!totpCode) {
+      return NextResponse.json({ requires2fa: true });
+    }
+    const secret = decryptSensitive(user.totp_secret);
+    if (!verifyTotp(secret, totpCode)) {
+      checkRateLimit(lockKey, 5, 15 * 60_000);
+      recordAuditLog({
+        actorId: user.id,
+        action: "2FA_FAILED",
+        targetType: "USER",
+        targetId: user.id,
+        ipHint: ip,
+      });
+      return NextResponse.json(
+        { error: "Code 2FA invalide ou expiré.", requires2fa: true },
+        { status: 401 }
+      );
+    }
   }
 
   db.prepare("DELETE FROM rate_limits WHERE key = ?").run(lockKey);
@@ -111,6 +138,11 @@ export async function POST(req: Request) {
   });
 
   return NextResponse.json({
-    user: { id: user.id, fullName: user.full_name, email: user.email, role: user.role },
+    user: {
+      id: user.id,
+      fullName: user.full_name,
+      email: user.email,
+      role: user.role,
+    },
   });
 }

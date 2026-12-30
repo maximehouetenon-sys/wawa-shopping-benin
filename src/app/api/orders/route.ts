@@ -2,13 +2,21 @@ import { NextResponse } from "next/server";
 import { getDb, checkRateLimit, recordAuditLog } from "@/lib/db";
 import { ensureSeeded, getStoreSettings } from "@/lib/seed";
 import { getSessionUser } from "@/lib/auth";
+import { verifyCsrfRequest } from "@/lib/csrf";
+import { getClientIp } from "@/lib/turnstile";
 import { orderCreateSchema } from "@/lib/validation";
 import { encryptSensitive, sanitizePlainText } from "@/lib/security";
 import type { OrderItemDTO } from "@/lib/format";
 
 export async function POST(req: Request) {
   ensureSeeded();
-  const ip = req.headers.get("x-forwarded-for") || "local";
+  if (!(await verifyCsrfRequest(req))) {
+    return NextResponse.json(
+      { error: "Jeton de sécurité CSRF invalide. Rechargez la page." },
+      { status: 403 }
+    );
+  }
+  const ip = getClientIp(req);
   const limit = checkRateLimit(`order:${ip}`, 20, 60_000);
   if (!limit.allowed) {
     return NextResponse.json(

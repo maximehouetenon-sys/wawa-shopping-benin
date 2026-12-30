@@ -11,6 +11,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { formatFCFA, type OrderItemDTO } from "@/lib/format";
+import { secureFetch } from "@/lib/csrf-client";
 import { SEBPAY_OPERATORS, type SebPayOperator } from "@/lib/sebpay";
 
 interface OrderDetail {
@@ -58,7 +59,7 @@ export default function SebPayCheckoutPage() {
     setPaying(true);
     setFeedback(null);
     try {
-      const res = await fetch("/api/payments/sebpay/initiate", {
+      const res = await secureFetch("/api/payments/sebpay/initiate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ orderNumber, phone, operator, otpCode }),

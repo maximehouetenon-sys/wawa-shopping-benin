@@ -15,6 +15,7 @@ interface UserInfo {
   city: string;
   address: string;
   isWholesaler: boolean;
+  totpEnabled?: boolean;
 }
 
 interface UserOrder {
@@ -46,6 +47,8 @@ export default function ComptePage() {
   const [submitting, setSubmitting] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileReset, setTurnstileReset] = useState(0);
+  const [totpCode, setTotpCode] = useState("");
+  const [needs2fa, setNeeds2fa] = useState(false);
 
   async function loadMe() {
     setLoading(true);
@@ -72,7 +75,12 @@ export default function ComptePage() {
         mode === "login" ? "/api/auth/login" : "/api/auth/register";
       const payload =
         mode === "login"
-          ? { email, password, turnstileToken }
+          ? {
+              email,
+              password,
+              turnstileToken,
+              totpCode: needs2fa ? totpCode : undefined,
+            }
           : { fullName, email, phone, password, city, address, isWholesaler, turnstileToken };
       const res = await secureFetch(url, {
         method: "POST",
@@ -80,11 +88,19 @@ export default function ComptePage() {
         body: JSON.stringify(payload),
       });
       const data = await res.json();
+      if (data.requires2fa && !data.error) {
+        setNeeds2fa(true);
+        setTurnstileReset((n) => n + 1);
+        return;
+      }
       if (!res.ok) {
+        if (data.requires2fa) setNeeds2fa(true);
         setError(data.error || "Erreur d'authentification.");
         setTurnstileReset((n) => n + 1);
         return;
       }
+      setNeeds2fa(false);
+      setTotpCode("");
       await loadMe();
     } finally {
       setSubmitting(false);
@@ -202,6 +218,16 @@ export default function ComptePage() {
                 placeholder="Mot de passe"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
               />
+              {mode === "login" && needs2fa && (
+                <input
+                  required
+                  value={totpCode}
+                  onChange={(e) => setTotpCode(e.target.value)}
+                  placeholder="Code 2FA à 6 chiffres"
+                  maxLength={6}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#E76F51] text-sm font-mono tracking-widest"
+                />
+              )}
               {mode === "register" && (
                 <>
                   <input
