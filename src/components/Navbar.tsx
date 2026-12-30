@@ -39,20 +39,20 @@ export function Navbar({
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="w-11 h-11 rounded-full bg-white border border-[#264653]/15 shadow-sm overflow-hidden flex items-center justify-center">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 shrink group">
+          <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white border border-[#264653]/15 shadow-sm overflow-hidden flex items-center justify-center shrink-0">
             <img
               src={logoUrl || "/images/wawa-logo.svg"}
               alt={storeName}
               className="w-full h-full object-cover"
             />
           </div>
-          <div>
-            <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#264653] block leading-none">
+          <div className="min-w-0">
+            <span className="font-display text-sm sm:text-xl font-bold tracking-tight text-[#264653] block leading-none truncate">
               {storeName}
             </span>
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-[#E76F51]">
+            <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-[#E76F51] block truncate">
               Cotonou • Calavi
             </span>
           </div>
@@ -71,17 +71,17 @@ export function Navbar({
           </div>
         )}
 
-        <nav className="flex items-center gap-2 sm:gap-3">
+        <nav className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <Link
             href="/compte"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#264653] hover:bg-white/80 border border-transparent hover:border-[#264653]/12 transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#264653] hover:bg-white/80 border border-transparent hover:border-[#264653]/12 transition-colors"
           >
             <User className="w-4 h-4 text-[#E76F51]" />
             <span className="hidden sm:inline">Compte</span>
           </Link>
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#264653] hover:bg-white/80 border border-transparent hover:border-[#264653]/12 transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#264653] hover:bg-white/80 border border-transparent hover:border-[#264653]/12 transition-colors"
           >
             <ShieldCheck className="w-4 h-4 text-[#264653]" />
             <span className="hidden sm:inline">Admin</span>
@@ -90,11 +90,11 @@ export function Navbar({
             <button
               type="button"
               onClick={onOpenCart}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#E76F51] hover:bg-[#D1583A] text-white text-sm font-bold shadow-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-[#E76F51] hover:bg-[#D1583A] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
-              <span>Panier</span>
-              <span className="px-2 py-0.5 rounded-full bg-[#264653] text-white text-xs">
+              <span className="hidden sm:inline">Panier</span>
+              <span className="px-1.5 sm:px-2 py-0.5 rounded-full bg-[#264653] text-white text-xs">
                 {cartCount}
               </span>
             </button>
