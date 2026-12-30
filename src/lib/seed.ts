@@ -11,15 +11,15 @@ export function ensureSeeded(): void {
   const defaults: Record<string, string> = {
     storeName: "WAWA SHOPPING BENIN",
     slogan:
-      "Gros & Détail à Cotonou (Tokpa) et Abomey-Calavi — Ménage, Électroménager, Pagnes dès 500 FCFA, Sacs, Jouets & Déstockage.",
+      "Gros et Détail à Cotonou (Tokpa) et Abomey-Calavi : ménage, électroménager, pagnes dès 500 FCFA, sacs, jouets et déstockage.",
     phone: "+229 01 69 07 67 21",
     tokpaAddress:
-      "Tokpa, Maison blanche des Chinois entre la station Lègba et la pharmacie 4Thérapie, carrefour Adjahagon face BOA — Cotonou",
+      "Tokpa, Maison blanche des Chinois entre la station Lègba et la pharmacie 4Thérapie, carrefour Adjahagon face BOA, Cotonou",
     calaviAddress:
       "Abomey-Calavi, 100 m avant le carrefour du cimetière Somè",
-    hoursNote: "Ouvert du lundi au samedi & TOUS LES DIMANCHES",
+    hoursNote: "Ouvert du lundi au samedi et tous les dimanches",
     announcementText:
-      "WAWA SHOPPING BENIN • Gros & Détail • Ouvert tous les dimanches • Paiement 100% SebPay Africa",
+      "WAWA SHOPPING BENIN | Gros et Détail | Ouvert tous les dimanches",
     storeLogo: "/images/wawa-logo.svg",
     cotonouDeliveryFee: "1000",
     calaviDeliveryFee: "1500",
@@ -205,7 +205,7 @@ export function ensureSeeded(): void {
       ],
       [
         getCatId("electromenager"),
-        "Air Fryer Digital 6L — Cuisson Sans Huile",
+        "Air Fryer Digital 6L (Cuisson Sans Huile)",
         "air-fryer-digital-6l",
         "Friteuse à air grande capacité 6L avec écran tactile, minuterie 60 min et panier antiadhésif lavable.",
         38000,

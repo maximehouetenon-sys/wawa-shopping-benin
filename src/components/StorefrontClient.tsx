@@ -180,8 +180,6 @@ export function StorefrontClient({
       <Navbar
         storeName={settings.storeName}
         logoUrl={settings.storeLogo}
-        announcementText={settings.announcementText}
-        phone={settings.phone}
         cartCount={cartSummary.totalCount}
         onOpenCart={() => setCartOpen(true)}
         searchQuery={searchQuery}
@@ -208,12 +206,12 @@ export function StorefrontClient({
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#264653]/15 text-xs font-bold text-[#264653]">
               <span className="w-2 h-2 rounded-full bg-[#E76F51]" />
-              Tokpa &amp; Abomey-Calavi • {settings.hoursNote}
+              Tokpa et Abomey-Calavi, {settings.hoursNote}
             </div>
 
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#264653] leading-[1.08]">
-              Tout pour la maison, le commerce et les fêtes —{" "}
-              <span className="text-[#E76F51]">en Gros &amp; Détail.</span>
+              Tout pour la maison, le commerce et les fêtes{" "}
+              <span className="text-[#E76F51]">en Gros et Détail.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-[#526A73] max-w-2xl leading-relaxed">
@@ -303,7 +301,7 @@ export function StorefrontClient({
                       {settings.storeName}
                     </p>
                     <p className="text-xs text-[#F4EDE4]/70">
-                      @wawa_shopping_benin • 402K abonnés
+                      @wawa_shopping_benin | 402K abonnés
                     </p>
                   </div>
                 </div>
@@ -334,7 +332,7 @@ export function StorefrontClient({
                 <div className="flex items-center justify-between">
                   <span className="text-[#F4EDE4]/80">Paiement Mobile Money</span>
                   <span className="font-bold text-[#E76F51]">
-                    SebPay Africa • Instantané
+                    SebPay Africa, Instantané
                   </span>
                 </div>
               </div>
@@ -532,7 +530,7 @@ export function StorefrontClient({
               <Store className="w-5 h-5" />
             </div>
             <h3 className="font-display text-xl font-bold text-white mb-2">
-              Boutique Cotonou — Tokpa
+              Boutique Cotonou (Tokpa)
             </h3>
             <p className="text-sm text-[#F4EDE4]/80 leading-relaxed mb-3">
               {settings.tokpaAddress}

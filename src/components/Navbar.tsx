@@ -1,13 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBag, Search, User, ShieldCheck, Phone } from "lucide-react";
+import { ShoppingBag, Search, User } from "lucide-react";
 
 interface NavbarProps {
   storeName: string;
   logoUrl: string;
-  announcementText: string;
-  phone: string;
   cartCount?: number;
   onOpenCart?: () => void;
   searchQuery?: string;
@@ -17,8 +15,6 @@ interface NavbarProps {
 export function Navbar({
   storeName,
   logoUrl,
-  announcementText,
-  phone,
   cartCount = 0,
   onOpenCart,
   searchQuery,
@@ -26,19 +22,6 @@ export function Navbar({
 }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-[#264653]/12 bg-[#F4EDE4]/95 backdrop-blur-md">
-      <div className="bg-[#264653] text-[#F4EDE4] text-xs py-2 px-4">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <p className="font-medium tracking-wide truncate">{announcementText}</p>
-          <a
-            href={`tel:${phone.replace(/\s+/g, "")}`}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#F4EDE4] hover:text-[#E76F51] transition-colors shrink-0"
-          >
-            <Phone className="w-3.5 h-3.5 text-[#E76F51]" />
-            {phone}
-          </a>
-        </div>
-      </div>
-
       <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
         <Link href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 shrink group">
           <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white border border-[#264653]/15 shadow-sm overflow-hidden flex items-center justify-center shrink-0">
@@ -53,7 +36,7 @@ export function Navbar({
               {storeName}
             </span>
             <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-[#E76F51] block truncate">
-              Cotonou • Calavi
+              Cotonou et Calavi
             </span>
           </div>
         </Link>
@@ -77,14 +60,7 @@ export function Navbar({
             className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#264653] hover:bg-white/80 border border-transparent hover:border-[#264653]/12 transition-colors"
           >
             <User className="w-4 h-4 text-[#E76F51]" />
-            <span className="hidden sm:inline">Compte</span>
-          </Link>
-          <Link
-            href="/admin"
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#264653] hover:bg-white/80 border border-transparent hover:border-[#264653]/12 transition-colors"
-          >
-            <ShieldCheck className="w-4 h-4 text-[#264653]" />
-            <span className="hidden sm:inline">Admin</span>
+            <span className="hidden sm:inline">Mon compte</span>
           </Link>
           {onOpenCart && (
             <button

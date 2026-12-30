@@ -3,6 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
+import { verifyCsrfRequest } from "@/lib/csrf";
 
 const UPLOAD_DIR = process.env.VERCEL
   ? path.join("/tmp", "wawa-uploads")
@@ -26,6 +27,9 @@ function detectImageExt(buf: Buffer): string | null {
 }
 
 export async function POST(req: Request) {
+  if (!(await verifyCsrfRequest(req))) {
+    return NextResponse.json({ error: "CSRF invalide" }, { status: 403 });
+  }
   const admin = await requireAdmin();
   if (!admin) return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
 

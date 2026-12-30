@@ -27,7 +27,7 @@ export function Footer({ settings }: { settings: StoreSettingsDTO }) {
           </p>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E76F51]/20 border border-[#E76F51]/40 text-xs font-semibold text-[#F4EDE4]">
             <CreditCard className="w-4 h-4 text-[#E76F51]" />
-            Paiement 100% sécurisé via SebPay Africa
+            Paiement sécurisé SebPay Africa
           </div>
         </div>
 
@@ -66,22 +66,12 @@ export function Footer({ settings }: { settings: StoreSettingsDTO }) {
 
         <div className="space-y-2.5 text-sm">
           <h4 className="font-bold text-white uppercase tracking-wider text-xs">
-            Informations &amp; Liens
+            Informations
           </h4>
           <ul className="space-y-2 text-[#F4EDE4]/80">
             <li>
               <Link href="/compte" className="hover:text-[#E76F51]">
-                Espace Client &amp; Suivi
-              </Link>
-            </li>
-            <li>
-              <Link href="/admin" className="hover:text-[#E76F51]">
-                Administration Boutique
-              </Link>
-            </li>
-            <li>
-              <Link href="/brand" className="hover:text-[#E76F51]">
-                Charte &amp; Design System (/brand)
+                Mon compte et suivi de commandes
               </Link>
             </li>
             <li>
@@ -96,14 +86,14 @@ export function Footer({ settings }: { settings: StoreSettingsDTO }) {
             </li>
             <li>
               <Link href="/mentions-legales" className="hover:text-[#E76F51]">
-                Mentions Légales &amp; Cookies
+                Mentions Légales et Cookies
               </Link>
             </li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10 py-4 px-4 text-center text-xs text-[#F4EDE4]/65">
-        © {new Date().getFullYear()} {settings.storeName} — Cotonou &amp; Abomey-Calavi, Bénin.
+        © {new Date().getFullYear()} {settings.storeName}, Cotonou et Abomey-Calavi, Bénin.
       </div>
     </footer>
   );

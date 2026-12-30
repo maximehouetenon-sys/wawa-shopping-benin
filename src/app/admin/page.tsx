@@ -22,6 +22,7 @@ import {
   type ProductDTO,
   type StoreSettingsDTO,
 } from "@/lib/format";
+import { secureFetch } from "@/lib/csrf-client";
 
 export default function AdminPage() {
   const [loading, setLoading] = useState(true);
@@ -92,7 +93,7 @@ export default function AdminPage() {
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setAuthError("");
-    const res = await fetch("/api/auth/login", {
+    const res = await secureFetch("/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password, adminOnly: true }),
@@ -106,7 +107,7 @@ export default function AdminPage() {
   }
 
   async function handleLogout() {
-    await fetch("/api/auth/logout", { method: "POST" });
+    await secureFetch("/api/auth/logout", { method: "POST" });
     setAuthorized(false);
   }
 
@@ -116,7 +117,7 @@ export default function AdminPage() {
   ) {
     const fd = new FormData();
     fd.append("file", file);
-    const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+    const res = await secureFetch("/api/admin/upload", { method: "POST", body: fd });
     const d = await res.json();
     if (res.ok && d.url) {
       onDone(d.url);
@@ -128,7 +129,7 @@ export default function AdminPage() {
 
   async function handleAddProduct(e: React.FormEvent) {
     e.preventDefault();
-    const res = await fetch("/api/admin/products", {
+    const res = await secureFetch("/api/admin/products", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -159,13 +160,13 @@ export default function AdminPage() {
   }
 
   async function handleDeleteProduct(id: number) {
-    await fetch(`/api/admin/products/${id}`, { method: "DELETE" });
+    await secureFetch(`/api/admin/products/${id}`, { method: "DELETE" });
     showToast("Article supprimé.");
     await loadOverview();
   }
 
   async function handleOrderUpdate(id: number, orderStatus: string) {
-    await fetch(`/api/admin/orders/${id}`, {
+    await secureFetch(`/api/admin/orders/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ orderStatus }),
@@ -177,7 +178,7 @@ export default function AdminPage() {
   async function handleSaveSettings(e: React.FormEvent) {
     e.preventDefault();
     if (!settings) return;
-    const res = await fetch("/api/admin/settings", {
+    const res = await secureFetch("/api/admin/settings", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(settings),
@@ -243,16 +244,10 @@ export default function AdminPage() {
             </button>
           </form>
 
-          <div className="pt-3 border-t border-[#264653]/10 text-[11px] text-[#526A73] space-y-1">
-            <p>
-              Admin démo : <strong>admin@wawa.shoppingbenin.com</strong>
-            </p>
-            <p>
-              Mot de passe : <strong>WawaAdmin2026!</strong>
-            </p>
+          <div className="pt-3 border-t border-[#264653]/10 text-[11px] text-[#526A73]">
             <Link
               href="/"
-              className="inline-flex items-center gap-1 text-[#E76F51] font-bold pt-2"
+              className="inline-flex items-center gap-1 text-[#E76F51] font-bold"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Retour boutique
             </Link>

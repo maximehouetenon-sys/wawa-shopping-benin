@@ -4,7 +4,14 @@ export const registerSchema = z.object({
   fullName: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(150),
   phone: z.string().trim().min(8).max(30),
-  password: z.string().min(8).max(128),
+  password: z
+    .string()
+    .min(8, "Minimum 8 caractères")
+    .max(128)
+    .regex(
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/,
+      "Le mot de passe doit contenir une majuscule, une minuscule et un chiffre"
+    ),
   city: z.string().trim().min(2).max(80).default("Cotonou"),
   address: z.string().trim().max(240).default(""),
   isWholesaler: z.boolean().default(false),

@@ -2,11 +2,18 @@ import { NextResponse } from "next/server";
 import { getDb, checkRateLimit, recordAuditLog } from "@/lib/db";
 import { ensureSeeded } from "@/lib/seed";
 import { createSession } from "@/lib/auth";
+import { verifyCsrfRequest } from "@/lib/csrf";
 import { registerSchema } from "@/lib/validation";
 import { encryptSensitive, hashPassword, sanitizePlainText } from "@/lib/security";
 
 export async function POST(req: Request) {
   ensureSeeded();
+  if (!(await verifyCsrfRequest(req))) {
+    return NextResponse.json(
+      { error: "Jeton de sécurité CSRF invalide. Rechargez la page." },
+      { status: 403 }
+    );
+  }
   const ip = req.headers.get("x-forwarded-for") || "local";
   const limit = checkRateLimit(`reg:${ip}`, 8, 60_000);
   if (!limit.allowed) {
@@ -20,7 +27,11 @@ export async function POST(req: Request) {
   const parsed = registerSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Vérifiez les champs (mot de passe min. 8 caractères)." },
+      {
+        error:
+          parsed.error.issues[0]?.message ||
+          "Vérifiez les champs (mot de passe min. 8 caractères avec majuscule, minuscule et chiffre).",
+      },
       { status: 400 }
     );
   }

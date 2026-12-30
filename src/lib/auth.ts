@@ -66,10 +66,25 @@ export async function requireAdmin(): Promise<SessionUser | null> {
   return user;
 }
 
-export async function createSession(userId: number, ipHint = ""): Promise<void> {
+export async function createSession(
+  userId: number,
+  ipHint = "",
+  role: "CLIENT" | "ADMIN" = "CLIENT"
+): Promise<void> {
   const db = getDb();
-  const id = generateToken(24);
-  const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+  const id = generateToken(32);
+  const ttlMs =
+    role === "ADMIN" ? 12 * 60 * 60 * 1000 : 7 * 24 * 60 * 60 * 1000;
+  const expiresAt = new Date(Date.now() + ttlMs).toISOString();
+
+  // Supprimer les sessions expirées et limiter les sessions actives par sécurité
+  db.prepare("DELETE FROM sessions WHERE expires_at <= ?").run(
+    new Date().toISOString()
+  );
+  if (role === "ADMIN") {
+    db.prepare("DELETE FROM sessions WHERE user_id = ?").run(userId);
+  }
+
   db.prepare(
     "INSERT INTO sessions (id, user_id, expires_at, ip_hint) VALUES (?, ?, ?, ?)"
   ).run(id, userId, expiresAt, ipHint);
@@ -77,10 +92,10 @@ export async function createSession(userId: number, ipHint = ""): Promise<void> 
   const store = await cookies();
   store.set(SESSION_COOKIE, id, {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: role === "ADMIN" ? "strict" : "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: 7 * 24 * 60 * 60,
+    maxAge: Math.floor(ttlMs / 1000),
   });
 }
 

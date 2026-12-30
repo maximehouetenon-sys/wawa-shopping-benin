@@ -2,10 +2,14 @@ import { NextResponse } from "next/server";
 import { getDb, recordAuditLog } from "@/lib/db";
 import { ensureSeeded, getStoreSettings } from "@/lib/seed";
 import { requireAdmin } from "@/lib/auth";
+import { verifyCsrfRequest } from "@/lib/csrf";
 import { storeSettingsSchema } from "@/lib/validation";
 
 export async function PUT(req: Request) {
   ensureSeeded();
+  if (!(await verifyCsrfRequest(req))) {
+    return NextResponse.json({ error: "CSRF invalide" }, { status: 403 });
+  }
   const admin = await requireAdmin();
   if (!admin) return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
 

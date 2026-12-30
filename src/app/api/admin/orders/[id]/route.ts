@@ -2,12 +2,16 @@ import { NextResponse } from "next/server";
 import { getDb, recordAuditLog } from "@/lib/db";
 import { ensureSeeded } from "@/lib/seed";
 import { requireAdmin } from "@/lib/auth";
+import { verifyCsrfRequest } from "@/lib/csrf";
 
 export async function PATCH(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
   ensureSeeded();
+  if (!(await verifyCsrfRequest(req))) {
+    return NextResponse.json({ error: "CSRF invalide" }, { status: 403 });
+  }
   const admin = await requireAdmin();
   if (!admin) return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
 

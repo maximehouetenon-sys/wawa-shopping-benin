@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { User, LogOut, Package, ArrowLeft, Loader2 } from "lucide-react";
 import { formatFCFA, type OrderItemDTO } from "@/lib/format";
+import { secureFetch } from "@/lib/csrf-client";
 
 interface UserInfo {
   id: number;
@@ -70,7 +71,7 @@ export default function ComptePage() {
         mode === "login"
           ? { email, password }
           : { fullName, email, phone, password, city, address, isWholesaler };
-      const res = await fetch(url, {
+      const res = await secureFetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -87,7 +88,7 @@ export default function ComptePage() {
   }
 
   async function handleLogout() {
-    await fetch("/api/auth/logout", { method: "POST" });
+    await secureFetch("/api/auth/logout", { method: "POST" });
     setUser(null);
     setOrders([]);
   }
@@ -236,11 +237,6 @@ export default function ComptePage() {
                   : "Créer mon compte"}
               </button>
             </form>
-
-            <div className="mt-5 pt-4 border-t border-[#264653]/10 text-[11px] text-[#526A73]">
-              Compte client démo : <strong>client@wawa.shoppingbenin.com</strong>{" "}
-              / <strong>WawaClient2026!</strong>
-            </div>
           </div>
         ) : (
           <div className="space-y-6">
@@ -282,10 +278,10 @@ export default function ComptePage() {
                     >
                       <div>
                         <p className="font-bold text-sm text-[#264653]">
-                          {o.orderNumber} • {o.pricingTier}
+                          {o.orderNumber} ({o.pricingTier})
                         </p>
                         <p className="text-xs text-[#526A73]">
-                          {o.items.length} article(s) • {o.deliveryMode}
+                          {o.items.length} article(s), {o.deliveryMode}
                         </p>
                       </div>
                       <div className="text-right">
@@ -293,7 +289,7 @@ export default function ComptePage() {
                           {formatFCFA(o.total)}
                         </p>
                         <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-[#264653] text-white text-[10px] font-bold">
-                          {o.paymentStatus} • {o.orderStatus}
+                          {o.paymentStatus} / {o.orderStatus}
                         </span>
                       </div>
                     </div>
