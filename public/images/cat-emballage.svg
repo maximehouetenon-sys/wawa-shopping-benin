@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#F4EDE4"/>
+  <rect x="145" y="120" width="130" height="190" rx="22" fill="#264653"/>
+  <path d="M180 120 C180 86 240 86 240 120" stroke="#E76F51" stroke-width="12" stroke-linecap="round"/>
+  <rect x="172" y="175" width="76" height="48" rx="10" fill="#E76F51"/>
+  <rect x="315" y="145" width="145" height="165" rx="14" fill="#D4A373"/>
+  <path d="M355 145 C355 110 420 110 420 145" stroke="#264653" stroke-width="10" stroke-linecap="round"/>
+  <rect x="342" y="195" width="90" height="72" rx="8" fill="#F4EDE4" opacity="0.65"/>
+  <text x="300" y="380" text-anchor="middle" fill="#264653" font-family="sans-serif" font-size="20" font-weight="700">SACS D&apos;ÉCOLE &amp; EMBALLAGES PRO</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <circle cx="100" cy="100" r="98" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="4"/>
+  <!-- Stylized coral-red/terracotta A-figure with raised arms matching @wawa_shopping_benin TikTok avatar -->
+  <path
+    d="M60 154 L76 112 C56 105 42 86 44 63 C45 56 53 53 59 57 C64 61 63 72 68 81 C73 89 82 93 90 93 L90 56 C90 48 110 48 110 56 L110 93 C118 93 127 89 132 81 C137 72 136 61 141 57 C147 53 155 56 156 63 C158 86 144 105 124 112 L140 154 L120 154 L112 132 L88 132 L80 154 Z M93 116 L107 116 L100 96 Z"
+    fill="#E76F51"
+  />
+  <!-- Deep plum/teal 3-lobe crown tuft on top -->
+  <path
+    d="M84 48 C77 37 83 25 93 30 C97 20 110 21 112 31 C121 28 128 39 119 48 C111 54 91 54 84 48 Z"
+    fill="#264653"
+  />
+</svg>
