@@ -1,15 +1,31 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@600,700,800&f[]=satoshi@400,500,700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --wawa-sand: #F4EDE4;
-  --wawa-sand-deep: #EAE0D2;
-  --wawa-teal: #264653;
-  --wawa-teal-dark: #1B333D;
-  --wawa-coral: #E76F51;
-  --wawa-coral-dark: #D1583A;
-  --wawa-white: #FFFFFF;
-  --wawa-muted: #526A73;
-  --wawa-border: rgba(38, 70, 83, 0.14);
+  /* Palette officielle Wawa Shopping Benin */
+  --wawa-coral: #E73E01;
+  --wawa-coral-dark: #C83500;
+  --wawa-mint: #47B39D;
+  --wawa-mint-dark: #369380;
+  --wawa-peach: #F8B195;
+  --wawa-slate: #355C7D;
+  --wawa-plum: #462446;
+
+  /* Surfaces & Neutres */
+  --wawa-canvas: #FAF9F7;
+  --wawa-surface: #FFFFFF;
+  --wawa-border: #E8E4DF;
+  --wawa-muted: #5A626A;
+
+  /* Alias de compatibilité */
+  --wawa-sand: var(--wawa-canvas);
+  --wawa-sand-deep: #F1ECE6;
+  --wawa-teal: var(--wawa-plum);
+  --wawa-teal-dark: #331933;
+  --wawa-white: var(--wawa-surface);
+
+  --font-sans: 'Satoshi', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cabinet Grotesk', system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -17,18 +33,70 @@ html {
 }
 
 body {
-  background-color: var(--wawa-sand);
-  color: var(--wawa-teal);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  background-color: var(--wawa-canvas);
+  color: var(--wawa-plum);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 .font-display {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .scrollcraft-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Cross-platform polish: iPhone (Safari), Android, Windows */
+html,
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+@supports (padding: max(0px)) {
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* ScrollCraft — animations fluides au défilement */
+.scrollcraft-reveal {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scrollcraft-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Scrollbar discrète sur Windows / Desktop */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--wawa-canvas);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d5cfc7;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--wawa-slate);
   }
 }

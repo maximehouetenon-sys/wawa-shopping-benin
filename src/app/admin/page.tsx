@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
+import { AdminImageStudio } from "@/components/AdminImageStudio";
 import Link from "next/link";
 import {
   ShieldCheck,
@@ -270,7 +271,7 @@ export default function AdminPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F4EDE4] flex items-center justify-center text-[#264653]">
+      <div className="min-h-screen bg-[#FAF9F7] flex items-center justify-center text-[#462446]">
         <Loader2 className="w-6 h-6 animate-spin" />
       </div>
     );
@@ -278,19 +279,19 @@ export default function AdminPage() {
 
   if (!authorized) {
     return (
-      <div className="min-h-screen bg-[#F4EDE4] flex items-center justify-center p-4">
-        <div className="w-full max-w-md rounded-3xl bg-white border border-[#264653]/15 p-8 shadow-sm space-y-5">
+      <div className="min-h-screen bg-[#FAF9F7] flex items-center justify-center p-4">
+        <div className="w-full max-w-md rounded-3xl bg-white border border-[#462446]/15 p-8 shadow-sm space-y-5">
           <div className="flex items-center gap-3">
             <img
               src="/images/wawa-logo.svg"
               alt="WAWA SHOPPING BENIN"
-              className="w-12 h-12 rounded-full border border-[#264653]/15"
+              className="w-12 h-12 rounded-full border border-[#462446]/15"
             />
             <div>
-              <h1 className="font-display text-xl font-bold text-[#264653]">
+              <h1 className="font-display text-xl font-bold text-[#462446]">
                 Administration WAWA
               </h1>
-              <p className="text-xs text-[#526A73]">
+              <p className="text-xs text-[#5A626A]">
                 wawa.shoppingbenin.com/admin
               </p>
             </div>
@@ -303,7 +304,7 @@ export default function AdminPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email administrateur"
-              className="w-full px-4 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
             />
             <input
               required
@@ -311,7 +312,7 @@ export default function AdminPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Mot de passe"
-              className="w-full px-4 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
             />
             {needs2fa && (
               <input
@@ -320,7 +321,7 @@ export default function AdminPage() {
                 onChange={(e) => setTotpCode(e.target.value)}
                 placeholder="Code 2FA à 6 chiffres (Authenticator)"
                 maxLength={6}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#E76F51] text-sm font-mono tracking-widest"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F7]/50 border border-[#E73E01] text-sm font-mono tracking-widest"
               />
             )}
             {authError && (
@@ -332,16 +333,16 @@ export default function AdminPage() {
             />
             <button
               type="submit"
-              className="w-full py-3 rounded-full bg-[#264653] hover:bg-[#E76F51] text-white font-bold text-sm cursor-pointer transition-colors"
+              className="w-full py-3 rounded-full bg-[#462446] hover:bg-[#E73E01] text-white font-bold text-sm cursor-pointer transition-colors"
             >
               Ouvrir le tableau de bord
             </button>
           </form>
 
-          <div className="pt-3 border-t border-[#264653]/10 text-[11px] text-[#526A73]">
+          <div className="pt-3 border-t border-[#462446]/10 text-[11px] text-[#5A626A]">
             <Link
               href="/"
-              className="inline-flex items-center gap-1 text-[#E76F51] font-bold"
+              className="inline-flex items-center gap-1 text-[#E73E01] font-bold"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Retour boutique
             </Link>
@@ -352,8 +353,8 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4EDE4] text-[#264653]">
-      <header className="bg-[#264653] text-white px-4 sm:px-6 py-4">
+    <div className="min-h-screen bg-[#FAF9F7] text-[#462446]">
+      <header className="bg-[#462446] text-white px-4 sm:px-6 py-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
@@ -365,7 +366,7 @@ export default function AdminPage() {
               <h1 className="font-display text-lg font-bold">
                 Gestion WAWA SHOPPING BENIN
               </h1>
-              <p className="text-xs text-[#F4EDE4]/70">
+              <p className="text-xs text-[#FAF9F7]/70">
                 SebPay Africa ({stats.sebpayEnv}) •{" "}
                 {stats.sebpayConfigured ? "Clés actives" : "Mode Démo"}
               </p>
@@ -381,7 +382,7 @@ export default function AdminPage() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E76F51] text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E73E01] text-xs font-bold cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" /> Déconnexion
             </button>
@@ -391,30 +392,30 @@ export default function AdminPage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         {toast && (
-          <div className="rounded-2xl bg-[#264653] text-white px-4 py-3 text-xs font-bold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#E76F51]" />
+          <div className="rounded-2xl bg-[#462446] text-white px-4 py-3 text-xs font-bold flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-[#E73E01]" />
             {toast}
           </div>
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl bg-white border border-[#264653]/12 p-5">
-            <p className="text-xs text-[#526A73] font-bold uppercase">
+          <div className="rounded-2xl bg-white border border-[#462446]/12 p-5">
+            <p className="text-xs text-[#5A626A] font-bold uppercase">
               Articles actifs
             </p>
             <p className="text-2xl font-extrabold mt-1">{stats.totalProducts}</p>
           </div>
-          <div className="rounded-2xl bg-white border border-[#264653]/12 p-5">
-            <p className="text-xs text-[#526A73] font-bold uppercase">
+          <div className="rounded-2xl bg-white border border-[#462446]/12 p-5">
+            <p className="text-xs text-[#5A626A] font-bold uppercase">
               Commandes
             </p>
             <p className="text-2xl font-extrabold mt-1">{stats.totalOrders}</p>
           </div>
-          <div className="rounded-2xl bg-white border border-[#264653]/12 p-5">
-            <p className="text-xs text-[#526A73] font-bold uppercase">
+          <div className="rounded-2xl bg-white border border-[#462446]/12 p-5">
+            <p className="text-xs text-[#5A626A] font-bold uppercase">
               Encaissé SebPay
             </p>
-            <p className="text-2xl font-extrabold text-[#E76F51] mt-1">
+            <p className="text-2xl font-extrabold text-[#E73E01] mt-1">
               {formatFCFA(stats.paidRevenue)}
             </p>
           </div>
@@ -439,8 +440,8 @@ export default function AdminPage() {
                 }
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold cursor-pointer ${
                   tab === t.id
-                    ? "bg-[#264653] text-white"
-                    : "bg-white text-[#264653] border border-[#264653]/12"
+                    ? "bg-[#462446] text-white"
+                    : "bg-white text-[#462446] border border-[#462446]/12"
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -454,10 +455,10 @@ export default function AdminPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <form
               onSubmit={handleAddProduct}
-              className="lg:col-span-4 rounded-3xl bg-white border border-[#264653]/12 p-5 space-y-3 h-fit"
+              className="lg:col-span-4 rounded-3xl bg-white border border-[#462446]/12 p-5 space-y-3 h-fit"
             >
               <h2 className="font-display text-lg font-bold flex items-center gap-2">
-                <Plus className="w-4 h-4 text-[#E76F51]" />
+                <Plus className="w-4 h-4 text-[#E73E01]" />
                 Ajouter un article
               </h2>
               <select
@@ -465,7 +466,7 @@ export default function AdminPage() {
                 onChange={(e) =>
                   setNewProd({ ...newProd, categoryId: Number(e.target.value) })
                 }
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -480,7 +481,7 @@ export default function AdminPage() {
                   setNewProd({ ...newProd, name: e.target.value })
                 }
                 placeholder="Nom du produit *"
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
               />
               <textarea
                 rows={2}
@@ -489,7 +490,7 @@ export default function AdminPage() {
                   setNewProd({ ...newProd, description: e.target.value })
                 }
                 placeholder="Description"
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -500,7 +501,7 @@ export default function AdminPage() {
                     setNewProd({ ...newProd, priceRetail: e.target.value })
                   }
                   placeholder="Prix Détail *"
-                  className="w-full px-3 py-2 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
                 />
                 <input
                   required
@@ -510,7 +511,7 @@ export default function AdminPage() {
                     setNewProd({ ...newProd, priceWholesale: e.target.value })
                   }
                   placeholder="Prix Gros *"
-                  className="w-full px-3 py-2 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -521,7 +522,7 @@ export default function AdminPage() {
                     setNewProd({ ...newProd, minWholesaleQty: e.target.value })
                   }
                   placeholder="Qté min Gros"
-                  className="w-full px-3 py-2 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
                 />
                 <input
                   type="number"
@@ -530,7 +531,7 @@ export default function AdminPage() {
                     setNewProd({ ...newProd, stock: e.target.value })
                   }
                   placeholder="Stock"
-                  className="w-full px-3 py-2 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
                 />
               </div>
               <input
@@ -539,10 +540,10 @@ export default function AdminPage() {
                   setNewProd({ ...newProd, badge: e.target.value })
                 }
                 placeholder="Badge (ex: Dès 500 F, Déstockage)"
-                className="w-full px-3 py-2 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                className="w-full px-3 py-2 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
               />
-              <label className="flex items-center gap-2 text-xs font-bold cursor-pointer px-3 py-2 rounded-xl bg-[#F4EDE4] border border-dashed border-[#264653]/30">
-                <Upload className="w-4 h-4 text-[#E76F51]" />
+              <label className="flex items-center gap-2 text-xs font-bold cursor-pointer px-3 py-2 rounded-xl bg-[#FAF9F7] border border-dashed border-[#462446]/30">
+                <Upload className="w-4 h-4 text-[#E73E01]" />
                 Importer photo produit
                 <input
                   type="file"
@@ -558,15 +559,22 @@ export default function AdminPage() {
                   }}
                 />
               </label>
+              <AdminImageStudio
+                onApplyImage={async (file) => {
+                  await handleUploadImage(file, (url) =>
+                    setNewProd((p) => ({ ...p, imageUrl: url }))
+                  );
+                }}
+              />
               <button
                 type="submit"
-                className="w-full py-3 rounded-full bg-[#E76F51] hover:bg-[#D1583A] text-white font-bold text-sm cursor-pointer"
+                className="w-full py-3 rounded-full bg-[#E73E01] hover:bg-[#C83500] text-white font-bold text-sm cursor-pointer"
               >
                 Publier l&apos;article
               </button>
             </form>
 
-            <div className="lg:col-span-8 rounded-3xl bg-white border border-[#264653]/12 p-5 space-y-3">
+            <div className="lg:col-span-8 rounded-3xl bg-white border border-[#462446]/12 p-5 space-y-3">
               <h2 className="font-display text-lg font-bold">
                 Catalogue ({products.length} articles)
               </h2>
@@ -574,7 +582,7 @@ export default function AdminPage() {
                 {products.map((p) => (
                   <div
                     key={p.id}
-                    className="rounded-2xl bg-[#F4EDE4]/50 border border-[#264653]/10 p-3 flex items-center justify-between gap-3"
+                    className="rounded-2xl bg-[#FAF9F7]/50 border border-[#462446]/10 p-3 flex items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <img
@@ -584,7 +592,7 @@ export default function AdminPage() {
                       />
                       <div className="min-w-0">
                         <p className="font-bold text-sm truncate">{p.name}</p>
-                        <p className="text-xs text-[#526A73]">
+                        <p className="text-xs text-[#5A626A]">
                           {p.categoryName} • Détail {formatFCFA(p.priceRetail)}{" "}
                           / Gros {formatFCFA(p.priceWholesale)} (dès{" "}
                           {p.minWholesaleQty}) • Stock: {p.stock}
@@ -606,25 +614,25 @@ export default function AdminPage() {
         )}
 
         {tab === "orders" && (
-          <div className="rounded-3xl bg-white border border-[#264653]/12 p-5 space-y-3">
+          <div className="rounded-3xl bg-white border border-[#462446]/12 p-5 space-y-3">
             <h2 className="font-display text-lg font-bold">
               Commandes récentes
             </h2>
             {orders.length === 0 ? (
-              <p className="text-sm text-[#526A73]">
+              <p className="text-sm text-[#5A626A]">
                 Aucune commande pour le moment.
               </p>
             ) : (
               orders.map((o) => (
                 <div
                   key={o.id}
-                  className="rounded-2xl bg-[#F4EDE4]/50 border border-[#264653]/10 p-4 flex flex-wrap items-center justify-between gap-3"
+                  className="rounded-2xl bg-[#FAF9F7]/50 border border-[#462446]/10 p-4 flex flex-wrap items-center justify-between gap-3"
                 >
                   <div>
                     <p className="font-bold text-sm">
                       {o.orderNumber} — {o.customerName} ({o.customerPhone})
                     </p>
-                    <p className="text-xs text-[#526A73]">
+                    <p className="text-xs text-[#5A626A]">
                       {o.city} • {o.deliveryMode} • SebPay:{" "}
                       {o.sebpayOperator || "—"} ({o.paymentStatus})
                     </p>
@@ -636,7 +644,7 @@ export default function AdminPage() {
                     <select
                       value={o.orderStatus}
                       onChange={(e) => handleOrderUpdate(o.id, e.target.value)}
-                      className="px-3 py-1.5 rounded-full bg-white border border-[#264653]/20 text-xs font-bold"
+                      className="px-3 py-1.5 rounded-full bg-white border border-[#462446]/20 text-xs font-bold"
                     >
                       {[
                         "NOUVELLE",
@@ -660,22 +668,22 @@ export default function AdminPage() {
         {tab === "settings" && settings && (
           <form
             onSubmit={handleSaveSettings}
-            className="rounded-3xl bg-white border border-[#264653]/12 p-6 space-y-4 max-w-3xl"
+            className="rounded-3xl bg-white border border-[#462446]/12 p-6 space-y-4 max-w-3xl"
           >
             <h2 className="font-display text-xl font-bold flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-[#E76F51]" />
+              <ShieldCheck className="w-5 h-5 text-[#E73E01]" />
               Logo, Boutiques &amp; Tarifs Livraison
             </h2>
 
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#F4EDE4]/60 border border-[#264653]/12">
+            <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#FAF9F7]/60 border border-[#462446]/12">
               <img
                 src={settings.storeLogo || "/images/wawa-logo.svg"}
                 alt="Logo"
-                className="w-16 h-16 rounded-full bg-white object-cover border border-[#264653]/15"
+                className="w-16 h-16 rounded-full bg-white object-cover border border-[#462446]/15"
               />
               <div>
                 <p className="text-sm font-bold">Logo de la boutique</p>
-                <label className="inline-flex items-center gap-2 mt-2 px-4 py-2 rounded-full bg-[#264653] text-white text-xs font-bold cursor-pointer">
+                <label className="inline-flex items-center gap-2 mt-2 px-4 py-2 rounded-full bg-[#462446] text-white text-xs font-bold cursor-pointer">
                   <Upload className="w-3.5 h-3.5" /> Changer le logo
                   <input
                     type="file"
@@ -701,7 +709,7 @@ export default function AdminPage() {
                   setSettings({ ...settings, storeName: e.target.value })
                 }
                 placeholder="Nom boutique"
-                className="px-3.5 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                className="px-3.5 py-2.5 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
               />
               <input
                 value={settings.phone}
@@ -709,7 +717,7 @@ export default function AdminPage() {
                   setSettings({ ...settings, phone: e.target.value })
                 }
                 placeholder="Téléphone"
-                className="px-3.5 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                className="px-3.5 py-2.5 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
               />
             </div>
             <input
@@ -718,7 +726,7 @@ export default function AdminPage() {
                 setSettings({ ...settings, tokpaAddress: e.target.value })
               }
               placeholder="Adresse Tokpa"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
             />
             <input
               value={settings.calaviAddress}
@@ -726,7 +734,7 @@ export default function AdminPage() {
                 setSettings({ ...settings, calaviAddress: e.target.value })
               }
               placeholder="Adresse Calavi"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
             />
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <input
@@ -739,7 +747,7 @@ export default function AdminPage() {
                   })
                 }
                 placeholder="Cotonou FCFA"
-                className="px-3 py-2 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                className="px-3 py-2 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
               />
               <input
                 type="number"
@@ -751,7 +759,7 @@ export default function AdminPage() {
                   })
                 }
                 placeholder="Calavi FCFA"
-                className="px-3 py-2 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                className="px-3 py-2 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
               />
               <input
                 type="number"
@@ -763,7 +771,7 @@ export default function AdminPage() {
                   })
                 }
                 placeholder="Autres villes"
-                className="px-3 py-2 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                className="px-3 py-2 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
               />
               <input
                 type="number"
@@ -775,13 +783,13 @@ export default function AdminPage() {
                   })
                 }
                 placeholder="Gratuit dès"
-                className="px-3 py-2 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                className="px-3 py-2 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
               />
             </div>
 
             <button
               type="submit"
-              className="px-6 py-3 rounded-full bg-[#E76F51] hover:bg-[#D1583A] text-white font-bold text-sm cursor-pointer"
+              className="px-6 py-3 rounded-full bg-[#E73E01] hover:bg-[#C83500] text-white font-bold text-sm cursor-pointer"
             >
               Enregistrer les paramètres
             </button>
@@ -790,19 +798,19 @@ export default function AdminPage() {
 
         {tab === "security" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-5 rounded-3xl bg-white border border-[#264653]/12 p-6 space-y-4 h-fit">
+            <div className="lg:col-span-5 rounded-3xl bg-white border border-[#462446]/12 p-6 space-y-4 h-fit">
               <h2 className="font-display text-lg font-bold flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-[#E76F51]" />
+                <ShieldCheck className="w-5 h-5 text-[#E73E01]" />
                 Double Authentification (2FA TOTP)
               </h2>
-              <p className="text-xs text-[#526A73] leading-relaxed">
+              <p className="text-xs text-[#5A626A] leading-relaxed">
                 Protégez l&apos;accès administrateur avec un code temporaire à 6
                 chiffres (Google Authenticator, Authy ou Microsoft Authenticator).
               </p>
 
               {adminTotpEnabled ? (
                 <form onSubmit={handleDisable2fa} className="space-y-3">
-                  <div className="rounded-xl bg-[#2A9D8F]/15 px-3 py-2 text-xs font-bold text-[#264653]">
+                  <div className="rounded-xl bg-[#2A9D8F]/15 px-3 py-2 text-xs font-bold text-[#462446]">
                     2FA active sur votre compte administrateur
                   </div>
                   <input
@@ -811,7 +819,7 @@ export default function AdminPage() {
                     value={disable2faPass}
                     onChange={(e) => setDisable2faPass(e.target.value)}
                     placeholder="Mot de passe actuel pour désactiver"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm"
                   />
                   <button
                     type="submit"
@@ -822,9 +830,9 @@ export default function AdminPage() {
                 </form>
               ) : totpSetup ? (
                 <form onSubmit={handleEnable2fa} className="space-y-3">
-                  <div className="rounded-xl bg-[#F4EDE4] p-3 text-xs space-y-1">
+                  <div className="rounded-xl bg-[#FAF9F7] p-3 text-xs space-y-1">
                     <p className="font-bold">Clé secrète à saisir dans Authenticator :</p>
-                    <p className="font-mono font-bold text-[#E76F51] break-all">
+                    <p className="font-mono font-bold text-[#E73E01] break-all">
                       {totpSetup.secret}
                     </p>
                   </div>
@@ -834,11 +842,11 @@ export default function AdminPage() {
                     onChange={(e) => setEnable2faCode(e.target.value)}
                     placeholder="Code à 6 chiffres généré"
                     maxLength={6}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/15 text-sm font-mono tracking-widest"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/15 text-sm font-mono tracking-widest"
                   />
                   <button
                     type="submit"
-                    className="w-full py-2.5 rounded-full bg-[#E76F51] text-white text-xs font-bold cursor-pointer"
+                    className="w-full py-2.5 rounded-full bg-[#E73E01] text-white text-xs font-bold cursor-pointer"
                   >
                     Confirmer et activer la 2FA
                   </button>
@@ -847,14 +855,14 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={handleSetup2fa}
-                  className="w-full py-3 rounded-full bg-[#264653] hover:bg-[#E76F51] text-white text-xs font-bold cursor-pointer transition-colors"
+                  className="w-full py-3 rounded-full bg-[#462446] hover:bg-[#E73E01] text-white text-xs font-bold cursor-pointer transition-colors"
                 >
                   Configurer la double authentification 2FA
                 </button>
               )}
             </div>
 
-            <div className="lg:col-span-7 rounded-3xl bg-white border border-[#264653]/12 p-6 space-y-3">
+            <div className="lg:col-span-7 rounded-3xl bg-white border border-[#462446]/12 p-6 space-y-3">
               <h2 className="font-display text-lg font-bold">
                 Journal d&apos;audit sécurité ({auditLogs.length})
               </h2>
@@ -862,17 +870,17 @@ export default function AdminPage() {
                 {auditLogs.map((log) => (
                   <div
                     key={log.id}
-                    className="rounded-xl bg-[#F4EDE4]/50 border border-[#264653]/10 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
+                    className="rounded-xl bg-[#FAF9F7]/50 border border-[#462446]/10 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
                   >
                     <div>
-                      <span className="font-bold text-[#264653]">
+                      <span className="font-bold text-[#462446]">
                         {log.action}
                       </span>{" "}
-                      <span className="text-[#526A73]">
+                      <span className="text-[#5A626A]">
                         {log.targetType} {log.targetId}
                       </span>
                     </div>
-                    <span className="text-[11px] text-[#526A73] shrink-0">
+                    <span className="text-[11px] text-[#5A626A] shrink-0">
                       {log.createdAt}
                     </span>
                   </div>
